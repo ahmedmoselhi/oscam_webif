@@ -1,0 +1,161 @@
+#
+# INFO ABOUT REVISION
+# --------------------------------
+# Nice Template - modern dark theme for OSCAM WebIf
+# Authors: generated for OpenE2 oscam-addons
+# Last Changed Date: XXXXX
+#
+# FILE LIST (This is a list of files that contain Template)
+# ----------------------------------------------------------
+#
+# Right name of file is "name.suffix" or "name_of_file.suffix"
+# Bad name of file is e.g "name _ of _ file.suffix" or e.g. "name - of - file.suffix"
+#
+CLIENTHEADLINEBIT.tpl
+CSS.tpl
+FOOTER.tpl
+HEADERSHORT.tpl
+JSCRIPT.tpl
+info.txt
+#
+# ---------------------------------------------------------------------
+# IMPORTANT NOTES
+# ---------------------------------------------------------------------
+#
+# 1) JSCRIPT.tpl is served by OSCAM as "oscam.js" and REPLACES OSCAM's
+#    own jscript.js. Never remove the original content - only append.
+#    The appended block MUST start with a ";" because OSCAM's original
+#    file ends with "var Base64={...}" (no semicolon). Without the
+#    semicolon JavaScript parses the appended IIFE as a call of that
+#    object literal and the ENTIRE oscam.js fails (no live log,
+#    no polling, no sorting).
+#
+# 2) HEADERSHORT.tpl contains a cache buster (variable NICE_REV).
+#    oscam-emu builds have an empty ##CS_SVN_VERSION##, so OSCAM serves
+#    "site.css?v=" and "oscam.js?v=" - URLs that never change and the
+#    browser keeps serving STALE css/js. Bump NICE_REV in HEADERSHORT.tpl
+#    every time CSS.tpl or JSCRIPT.tpl is changed.
+#
+# 3) CSS.tpl REPLACES the embedded stylesheet (httpcss = 1), therefore it
+#    must contain all structural rules OSCAM needs. The block
+#    "OSCAM COMPATIBILITY LAYER" contains the rules of OSCAM's original
+#    stylesheet that were not part of the dark theme (live log box,
+#    config tables, sorting, colour picker, graph, dropdowns, ...).
+#
+# ---------------------------------------------------------------------
+# 4) HEADER (HEADERSHORT.tpl)
+#    The header bar is injected by a small jQuery snippet into #wrapper.
+#    The REAL OSCam logo (the same PNG/SVG that OSCAM embeds in body.html)
+#    is pasted INLINE into that snippet as an <A CLASS="nice-real-logo">
+#    element. It is intentionally NOT ##LOGO## because template variables
+#    such as ##LOGO## are not guaranteed to be resolved while HEADERSHORT
+#    is rendered - inlining makes the logo deterministic.
+#    OSCAM's own div.logo is hidden by CSS (div.logo { display:none }).
+#
+#    Layout: CSS grid with 3 columns (left brand / centred version /
+#    right live chips). The centre is therefore always perfectly
+#    centred. Media queries hide the up-time chip below 1180px and the
+#    centre title below 980px so nothing can ever collide.
+#
+# 5) FOOTER INFO BLOCK (FOOTER.tpl)
+#    "UL.textfooter" was replaced by "DIV.nice-info", a 4 column CSS grid
+#    where EVERY column uses the same rhythm: a small uppercase label
+#    (B) + a monospaced value (SPAN). This keeps the brand column and the
+#    system info columns visually identical. The old UL rules are still
+#    present in CSS.tpl only for cached/older footers.
+#    #footer now has all four corners rounded and a 20px bottom margin so
+#    the panel is visibly closed at the bottom of the page.
+#
+# ---------------------------------------------------------------------
+# 6) JUMP LINKS (BOTTOM / TOP) - one shared style
+#    OSCAM emits "DIV.bottom_link" under the tab bar (body markup, not a
+#    template - can only be styled with CSS) and the footer emits
+#    "DIV.top_link". Both use the SAME pill rules in CSS.tpl:
+#        div.bottom_link A, #footer .top_link A { ... }
+#    only the ::before arrow differs (U+25BC down / U+25B2 up).
+#    Both pills are right aligned to the same edge (20px column inset).
+#    The old "div.footer .top_link" rules in the compatibility layer forced
+#    position:absolute; bottom:6px; left:8px and made TOP look detached -
+#    they were removed.
+#
+#    The footer now ends with:
+#        DIV.nice-info      -> closed panel (border + radius + background)
+#        DIV.nice-footer-bar -> TOP pill BELOW the table
+#        A NAME="statusfooter" -> target of the header's BOTTOM link
+#    (that anchor MUST stay, otherwise BOTTOM does nothing).
+#
+#    HEADERSHORT.tpl moves OSCAM's <a name="_top"> to the top of <body> and
+#    pins it at position:absolute;top:0 so TOP scrolls to exactly 0 (without
+#    it the anchor sits under the injected header and stops ~90px short).
+#
+# ---------------------------------------------------------------------
+# 7) HEADER LAYOUT (3 columns, injected by HEADERSHORT.tpl)
+#    LEFT   : real OSCam logo only (38px, glow + hover scale)
+#    CENTRE : kicker "OSCam EMU" + ##CS_VERSION## in 20px/800 gradient text
+#             the centre column is genuinely centred (grid 1fr auto 1fr)
+#    RIGHT  : 12h clock (hh:mm AM/PM) + receiver name chip
+#
+#    The receiver name comes from ##UPTIMETXT##, which OSCAM renders as
+#    "<receiver> Up Time: " (e.g. "sf8008 Up Time: ").  The appended
+#    JavaScript cleans it:
+#        window.niceCleanNames()  -> "sf8008"
+#    and does the same for the footer row ID="nice-spec-box".
+#    If a box has no receiver name, the chip is hidden instead of showing
+#    an empty pill.  The clock is formatted by window.niceFmtClock().
+#    Both helpers live in JSCRIPT.tpl and are called by the header script
+#    right after injection (so there is no 24h/raw flash).
+#    #nice-boxchip is hidden below 640px, the kicker below 640px too -
+#    the version itself is never hidden.
+#
+# 8) FOOTER INFO SHEET (FOOTER.tpl  ->  DIV.nice-spec)
+#    Replaces the old 4-column label/value grid.  It is a spec sheet:
+#      - brand column: OSCam / WebInterface / Nice Template / version pill
+#      - three groups: TIME, SYSTEM, BUILD
+#      - each row is  DIV.nice-kv > SPAN.nice-k + SPAN.nice-lead + SPAN.nice-v
+#        (label, dotted leader, monospace value) -> perfectly aligned
+#    Responsive: 4 columns >= 1100px, 2 columns >= 640px, 1 column below.
+#    IDs kept for OSCAM/JavaScript: #curtime, #runtime, #uptime,
+#    #nice-spec-box.  #curtime is still rewritten every second by the
+#    original oscam.js, so do not remove the ID.
+# ---------------------------------------------------------------------
+# 9) FINAL POLISH PASS (CSS.tpl - block "FINAL POLISH PASS")
+#    A last CSS layer that loads after every page rule (before SCROLLBAR)
+#    and refines all WebIf pages at once:
+#      - ambience: extra radial glows + 26px dot grid on #wrapper, fixed
+#        attachment, page fade-in on #content, ::selection already global
+#      - tables: header alignment follows the data cells (th.centered,
+#        th.statuscol*, #dataTable th are centred), last row has no double
+#        bottom border, stronger zebra, single-cell hover accent, tier-1
+#        thead rows (ECM|EMM|LB|Action) get their own shade
+#      - state rows (tr.s / tr.h / tr.r / tr.p / tr.r_connected /
+#        tr.connected / tr.online / tr.offline / e_valid / e_expired ...)
+#        are re-declared with "table tbody tr.X > td" so they beat the
+#        zebra rule on even rows.  (Before, even rows washed the state
+#        colour out.)
+#      - sort headers: stock 5px sorting GIFs are replaced by CSS carets
+#        (::after triangles, cyan when asc/desc); the original .sortable
+#        rules and the GIF files are no longer used.
+#      - section rows (td.subheadline) get a blue gradient + 3px accent.
+#      - empty-state rows (td.nice-empty) get a subtle diagonal hatch.
+#      - forms: hover borders, focus rings, button gradient sheen via
+#        background-position (needs "html" prefix to outrank HEADERSHORT).
+#      - config tables: the first cell and <A> labels are styled as labels
+#        (not blue links) because OSCAM emits <A> without href.
+#      - services page: #addnewservice and #servicesedit share one 760px
+#        width and are centred; script toolbar (#otherdropdown) and script
+#        output (div.extract pre) become framed panels with a blue top edge;
+#        live log gets a frame + severity colouring; file editor gets the
+#        same blue top edge; warning panel gets a red glow.
+#      - data tables (Readers/Users, #dataTable) are compacted at
+#        <= 1720px (4px padding, 10px cells, 9px heads) so the full
+#        21/22 column grid fits a ~1600px desktop instead of being clipped.
+#
+#    IMPORTANT - HEADERSHORT.tpl inline <style> wins ties because it is
+#    injected AFTER the <link>.  For that reason the duplicated zebra,
+#    row-hover, th background and td.subheadline background declarations
+#    were REMOVED from the inline subset (the linked layer now owns them).
+#    Polish rules that must beat the inline subset use a stronger selector
+#    (table td.nice-empty, #content div.extract pre, #content
+#    textarea.editor, html input[type=button]).  If you edit one of those,
+#    keep the specificity at least as high as the inline rule.
+# ---------------------------------------------------------------------
