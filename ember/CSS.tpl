@@ -1645,7 +1645,7 @@ div.sidlistclose a { padding: 0 3px !important; color: #fff !important; }
 /* ---------------- DROPDOWN / SUBCARET ---------------- */
 #nav ul.dropdown_nav li { margin: 0 !important; padding: 1px 0 !important; width: 100% !important; }
 #nav li ul.dropdown_nav { display: none !important; white-space: normal !important; position: absolute !important;
-	text-align: left !important; top: 100% !important; right: 0 !important; width: auto !important; min-width: 150px !important; max-height: 260px; overflow-y: auto;
+	text-align: left !important; top: 100% !important; right: 0 !important; width: auto !important; min-width: 150px !important; max-height: 260px !important; overflow-x: hidden !important; overflow-y: auto !important; overscroll-behavior: contain !important;
 	background-color: var(--panel-2) !important; border: 1px solid var(--border) !important; border-radius: var(--r-sm) !important;
 	box-shadow: var(--shadow-3) !important; z-index: 60 !important; }
 #nav li ul.dropdown_nav.open { display: block !important; }

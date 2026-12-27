@@ -2477,15 +2477,20 @@ var Base64={_keyStr:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456
 })();
 
 ;(function () {
-	/* Dropdown menus: open the submenu when its parent "drop" link is clicked */
+	/* Open file submenus on click/tap; prevent the # link from jumping to top. */
 	$(document).on('click', 'a.drop', function (e) {
+		e.preventDefault();
 		e.stopPropagation();
-		var li = $(this).closest('li');
-		var ul = li.find('ul.dropdown_nav');
-		if (!ul.length) return;
-		ul.addClass('open');
+		var menu = $(this).siblings('ul.dropdown_nav');
+		if (!menu.length) return;
+		var wasOpen = menu.hasClass('open');
+		$('ul.dropdown_nav.open').removeClass('open');
+		if (!wasOpen) menu.addClass('open');
+	});
+	$(document).on('click', 'ul.dropdown_nav', function (e) {
+		e.stopPropagation();
 	});
 	$(document).on('click', function () {
-		$('ul.dropdown_nav.open').each(function () { $(this).removeClass('open'); });
+		$('ul.dropdown_nav.open').removeClass('open');
 	});
 })();
