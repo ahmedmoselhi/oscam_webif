@@ -1648,6 +1648,7 @@ div.sidlistclose a { padding: 0 3px !important; color: #fff !important; }
 	text-align: left !important; top: 100% !important; right: 0 !important; width: auto !important; min-width: 150px !important; max-height: 260px; overflow-y: auto;
 	background-color: var(--panel-2) !important; border: 1px solid var(--border) !important; border-radius: var(--r-sm) !important;
 	box-shadow: var(--shadow-3) !important; z-index: 60 !important; }
+#nav li ul.dropdown_nav.open { display: block !important; }
 #nav li:hover ul.dropdown_nav { display: block !important; }
 #nav li ul.dropdown_nav li a { color: var(--text) !important; display: block !important; padding: 0 5px !important; }
 .subcaret, .drop .subcaret { display: inline-block !important; width: 0 !important; height: 0 !important;

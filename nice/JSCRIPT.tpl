@@ -2475,3 +2475,17 @@ var Base64={_keyStr:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456
 		}
 	});
 })();
+
+;(function () {
+	/* Dropdown menus: open the submenu when its parent "drop" link is clicked */
+	$(document).on('click', 'a.drop', function (e) {
+		e.stopPropagation();
+		var li = $(this).closest('li');
+		var ul = li.find('ul.dropdown_nav');
+		if (!ul.length) return;
+		ul.addClass('open');
+	});
+	$(document).on('click', function () {
+		$('ul.dropdown_nav.open').each(function () { $(this).removeClass('open'); });
+	});
+})();
