@@ -848,13 +848,12 @@ input.longer[type=text] { width: 250px !important; }
 }
 input.withunit { text-align: left !important; }
 html select {
-	background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%) !important;
-	background-position: calc(100% - 14px) 12px, calc(100% - 9px) 12px !important;
-	background-size: 5px 5px, 5px 5px !important;
-	background-repeat: no-repeat !important;
-	appearance: none !important;
-	-webkit-appearance: none !important;
-	padding-right: 26px !important;
+	/* Keep the platform's native select control: some receiver/embedded browsers
+	   close custom-painted select popups immediately instead of showing options. */
+	background-image: none !important;
+	appearance: auto !important;
+	-webkit-appearance: menulist !important;
+	padding-right: 11px !important;
 }
 label { display: inline-block !important; margin-bottom: 4px !important; font-size: 11px !important; color: var(--muted) !important; font-weight: 600 !important; }
 
@@ -1648,14 +1647,14 @@ form table a { cursor: pointer !important; }
 div.sidlistclose a { padding: 0 3px !important; color: #fff !important; }
 
 /* ---------------- DROPDOWN / SUBCARET ---------------- */
-#nav ul.dropdown_nav li { margin: 0 !important; padding: 1px 0 !important; width: 100% !important; }
+#nav ul.dropdown_nav li { margin: 0 !important; padding: 3px 0 !important; width: 100% !important; }
 #nav li ul.dropdown_nav { display: none !important; white-space: normal !important; position: absolute !important;
 	text-align: left !important; top: 100% !important; right: 0 !important; width: auto !important; min-width: 150px !important; max-height: 260px !important; overflow-x: hidden !important; overflow-y: auto !important; overscroll-behavior: contain !important;
 	background-color: var(--panel-2) !important; border: 1px solid var(--border) !important; border-radius: var(--r-sm) !important;
 	box-shadow: var(--shadow-3) !important; z-index: 60 !important; }
 #nav li ul.dropdown_nav.open { display: block !important; }
 #nav li:hover ul.dropdown_nav { display: block !important; }
-#nav li ul.dropdown_nav li a { color: var(--text) !important; display: block !important; padding: 0 5px !important; }
+#nav li ul.dropdown_nav li a { color: var(--text) !important; display: block !important; padding: 4px 10px !important; line-height: 1.4 !important; }
 .subcaret, .drop .subcaret { display: inline-block !important; width: 0 !important; height: 0 !important;
 	vertical-align: middle !important; border-left: 4px solid transparent !important;
 	border-right: 4px solid transparent !important; border-top: 4px solid var(--muted) !important; margin-left: 4px !important; }
