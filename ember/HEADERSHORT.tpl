@@ -20,7 +20,7 @@
 	   NICE_REV  -> bump this whenever CSS.tpl / JSCRIPT.tpl change
 	   session  -> guarantees one fresh copy per browser session
 	   ------------------------------------------------------------------ */
-	var NICE_REV = 'ember06';
+	var NICE_REV = 'ember07';
 	(function () {
 		var v = NICE_REV;
 		try {

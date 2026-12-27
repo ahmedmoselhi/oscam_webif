@@ -2494,16 +2494,4 @@ var Base64={_keyStr:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456
 		$('ul.dropdown_nav.open').removeClass('open');
 	});
 
-	/* The WebIf auto-refresh can close a native select popup mid-selection.
-	   Pause it while the user is operating a select, then restart after blur. */
-	$(document).on('focusin', 'select', function () {
-		if (typeof cdpause === 'function') cdpause();
-	});
-	$(document).on('focusout', 'select', function () {
-		window.setTimeout(function () {
-			if (!document.activeElement || document.activeElement.tagName !== 'SELECT') {
-				if (typeof initDoc === 'function') initDoc();
-			}
-		}, 250);
-	});
 })();
